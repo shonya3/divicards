@@ -245,68 +245,6 @@ pub async fn add_sheet(spreadsheet_id: &str, title: &str, token: &str) -> Result
     }
 }
 
-#[cfg(test)]
-mod tests {
-    // use super::*;
-
-    //     #[tokio::test]
-    //     async fn batch_update_test() {
-    //         let token = "TOKEN";
-    //         let spreadsheet_id = "1sDXpbG2bkqrOYScnvjMXTTg718dEc0LMDVHzllbAgmM";
-
-    //         let url = format!(
-    //             "https://sheets.googleapis.com/v4/spreadsheets/{spreadsheet_id}/values:batchUpdate
-    // "
-    //         );
-
-    //         let json = json!({
-    //           "valueInputOption": "USER_ENTERED",
-    //           "data": [
-    //             {
-    //               "range": "science!A1",
-    //               "majorDimension": "ROWS",
-    //               "values": [
-    //                 [
-    //                   "name",
-    //                   "amount"
-    //                 ],
-    //                 ["Rain of Chaos", 1],
-    //                 ["The Doctor", 1]
-    //               ]
-    //             },
-    //             {
-    //                 "range": "science!H5",
-    //                 "majorDimension": "ROWS",
-    //                 "values": [
-    //                     ["league", "Allflame"],
-    //                     ["date", "11 Sep, 2023"],
-    //                     ["total cards", 40000],
-    //                     ["total price", 200000],
-    //                 ]
-    //             }
-    //           ]
-    //         }
-    //         );
-    //         let body = serde_json::to_string(&json).unwrap();
-
-    //         let response = &HTTP_CLIENT
-    //             .post(url)
-    //             .header("Authorization", format!("Bearer {token}"))
-    //             .body(body)
-    //             .send()
-    //             .await
-    //             .unwrap();
-
-    //         if response.status().as_u16() >= 400 {
-    //             let err_response: GoogleErrorResponse = response.json().await.unwrap();
-    //             dbg!(err_response.error);
-    //         } else {
-    //             let write_values: Value = response.json().await.unwrap();
-    //             dbg!(write_values);
-    //         }
-    // }
-}
-
 #[derive(Debug, Serialize, Deserialize, Default, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct BatchResponse {
