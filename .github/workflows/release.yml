@@ -30,13 +30,22 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libxdo-dev
 
       - name: Install pnpm
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      # setup-node resolves the pnpm store path before `pnpm install` runs.
+      # Create it first so the post-job cache step has a path to save.
+      - name: Ensure pnpm store exists
+        run: |
+          node -e "require('node:fs').mkdirSync(require('node:child_process').execSync('pnpm store path --silent').toString().trim(), { recursive: true })"
 
       - name: setup node
         uses: actions/setup-node@v4
         with:
           node-version: latest
           cache: "pnpm" # Set this to npm, yarn or pnpm.
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: install Rust stable
         uses: dtolnay/rust-toolchain@stable # Set this to dtolnay/rust-toolchain@nightly
