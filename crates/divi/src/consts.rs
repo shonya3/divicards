@@ -2,8 +2,20 @@
 pub const CONDENSING_FACTOR: f32 = 2.0 / 3.0;
 pub const RAIN_OF_CHAOS_CONDENSED_WEIGHT: f32 = 2_452.655;
 
-pub const LEGACY_CARDS_N: usize = 19;
+pub const LEGACY_CARDS_N: usize = 31;
 pub const LEGACY_CARDS: [&str; LEGACY_CARDS_N] = [
+    "Buried Treasure",
+    "Cameria's Cut",
+    "Man With Bear",
+    "More is Never Enough",
+    "The Card Sharp",
+    "The Deal",
+    "The Rabbit's Foot",
+    "The Silly Boy",
+    "Her Mask",
+    "Last Hope",
+    "More is Never Enough",
+    "Sambodhi's Vow",
     "The Cartographer",
     "The Emptiness",
     "The Cheater",
