@@ -23,9 +23,6 @@ divi = { path = "../../../crates/divi" }
 googlesheets = { path = "../../../crates/googlesheets" }
 
 tauri.workspace = true
-[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
-tauri-plugin-updater.workspace = true
-tauri-plugin-process.workspace = true
 
 tokio = { version = "1", features = ["full"] }
 tracing.workspace = true
@@ -36,11 +33,20 @@ serde_json.workspace = true
 
 axum = { version = "0.8", features = [] }
 oauth2 = "5"
-keyring = { version = "3", features = ["sync-secret-service", "crypto-rust"] }
 open = "5"
 async-trait = "0.1.77"
 url = "2.5.0"
 chrono = { version = "0.4.31", features = ["serde"] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-updater.workspace = true
+tauri-plugin-process.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+
+[target.'cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd"))'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service", "crypto-rust"] }
 
 [features]
 # by default Tauri runs in production mode

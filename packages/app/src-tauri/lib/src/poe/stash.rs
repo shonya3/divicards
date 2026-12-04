@@ -149,9 +149,10 @@ impl StashAPI {
 }
 
 fn access_token() -> Result<String, Error> {
-    AccessTokenStorage::new()
-        .get()
-        .map_err(|_| Error::AuthError(crate::poe::error::AuthError::Failed))
+    AccessTokenStorage::new().get().map_err(|err| {
+        tracing::error!(%err, "failed to read poe access token from keyring");
+        Error::AuthError(crate::poe::error::AuthError::Failed)
+    })
 }
 
 #[instrument]
