@@ -37,9 +37,7 @@ mod error;
 
 #[tokio::main]
 async fn main() {
-    let data = PoeDataFetcher::default().load().await.unwrap();
-
-    // etc::ensure_divcord_no_errors().await.unwrap();
+    etc::ensure_divcord_no_errors().await.unwrap();
 }
 
 mod etc {

@@ -94,7 +94,7 @@ pub enum GameFiles {
 
 impl Default for GameFiles {
     fn default() -> Self {
-        Self::Steam(default_steam_path())
+        Self::Cdn("1".to_string())
     }
 }
 
