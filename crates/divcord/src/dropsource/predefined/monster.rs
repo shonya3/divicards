@@ -640,6 +640,7 @@ pub enum EndgameBoss {
     SearingExarch,
     EaterOfWorlds,
     InfiniteHunger,
+    Atziri,
     UberAtziri,
 }
 
@@ -652,6 +653,7 @@ impl Identified for EndgameBoss {
             EndgameBoss::SearingExarch => "The Searing Exarch",
             EndgameBoss::EaterOfWorlds => "The Eater of Worlds",
             EndgameBoss::InfiniteHunger => "The Infinite Hunger",
+            EndgameBoss::Atziri => "Atziri, Queen of the Vaal",
             EndgameBoss::UberAtziri => "Atziri, Queen of the Vaal (Uber)",
         }
     }
