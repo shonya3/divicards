@@ -265,7 +265,7 @@ impl DataFetcher for CardsFetcher {
     type Error = Error;
 
     async fn fetch(&self) -> Result<CardsData, Error> {
-        Ok(cards::extract_cards(&self.source, TradeLeague::Allflame).await?)
+        Ok(cards::extract_cards(&self.source, TradeLeague::Covens).await?)
     }
 
     fn config(&self) -> &Config {

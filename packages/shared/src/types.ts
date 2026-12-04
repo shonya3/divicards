@@ -9,15 +9,15 @@ export type TablePreferences = {
 };
 
 export const leagues = [
-  "Allflame",
+  "Covens",
   "Standard",
-  "Hardcore Allflame",
+  "Hardcore Covens",
   "Hardcore",
   "Solo Self-Found",
-  "SSF Allflame",
-  "HC SSF Allflame",
+  "SSF Covens",
+  "HC SSF Covens",
 ] as const;
-export const tradeLeagues = ["Allflame", "Standard", "Hardcore Allflame", "Hardcore"] as const;
+export const tradeLeagues = ["Covens", "Standard", "Hardcore Covens", "Hardcore"] as const;
 export const permanentLeagues = ["Standard", "Hardcore", "Solo Self-Found", "Hardcore SSF"] as const;
 
 export function isPermanentLeague(league: unknown): league is PermanentLeague {

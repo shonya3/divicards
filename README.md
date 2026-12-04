@@ -35,6 +35,19 @@ Install the latest release (https://github.com/shonya3/divicards/releases)
 
 - [Vue3](https://vuejs.org/)
 
+## Development
+
+### Getting ready for new league patch
+
+Rename the active challenge league everywhere it is referenced:
+
+```bash
+vp run rename-league Covens --dry-run   # preview
+vp run rename-league Covens             # apply
+```
+
+Then rebuild the app and its dependencies (`cd packages/app && vp run build`) and run `vp check`.
+
 ## Recommended IDE Setup
 
 - [VS Code](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) + [Lit](https://marketplace.visualstudio.com/items?itemName=runem.lit-plugin) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)

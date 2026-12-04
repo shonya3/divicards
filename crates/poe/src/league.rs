@@ -11,13 +11,13 @@ pub enum League {
     #[serde(alias = "SSF Hardcore", alias = "Hardcore SSF")]
     SSFHardcore,
     #[default]
-    Allflame,
-    #[serde(alias = "Hardcore Allflame")]
-    HardcoreAllflame,
-    #[serde(alias = "SSF Allflame")]
-    SSFAllflame,
-    #[serde(alias = "HC SSF Allflame")]
-    SSFHCAllflame,
+    Covens,
+    #[serde(alias = "Hardcore Covens")]
+    HardcoreCovens,
+    #[serde(alias = "SSF Covens")]
+    SSFCovens,
+    #[serde(alias = "HC SSF Covens")]
+    SSFHCCovens,
     #[serde(untagged)]
     Custom(String),
 }
@@ -35,10 +35,10 @@ impl Display for League {
             League::Hardcore => write!(f, "Hardcore"),
             League::SSFStandard => write!(f, "Solo Self-Found"),
             League::SSFHardcore => write!(f, "Hardcore SSF"),
-            League::Allflame => write!(f, "Allflame"),
-            League::HardcoreAllflame => write!(f, "Hardcore Allflame"),
-            League::SSFAllflame => write!(f, "SSF Allflame"),
-            League::SSFHCAllflame => write!(f, "HC SSF Allflame"),
+            League::Covens => write!(f, "Covens"),
+            League::HardcoreCovens => write!(f, "Hardcore Covens"),
+            League::SSFCovens => write!(f, "SSF Covens"),
+            League::SSFHCCovens => write!(f, "HC SSF Covens"),
             League::Custom(league) => write!(f, "{league}"),
         }
     }
@@ -49,8 +49,8 @@ impl From<TradeLeague> for League {
         match value {
             TradeLeague::Standard => League::Standard,
             TradeLeague::Hardcore => League::Hardcore,
-            TradeLeague::Allflame => League::Allflame,
-            TradeLeague::HardcoreAllflame => League::HardcoreAllflame,
+            TradeLeague::Covens => League::Covens,
+            TradeLeague::HardcoreCovens => League::HardcoreCovens,
         }
     }
 }
@@ -60,9 +60,9 @@ pub enum TradeLeague {
     Standard,
     Hardcore,
     #[default]
-    Allflame,
-    #[serde(alias = "Hardcore Allflame", rename = "Hardcore Allflame")]
-    HardcoreAllflame,
+    Covens,
+    #[serde(alias = "Hardcore Covens", rename = "Hardcore Covens")]
+    HardcoreCovens,
 }
 
 impl Display for TradeLeague {
@@ -70,8 +70,8 @@ impl Display for TradeLeague {
         match self {
             TradeLeague::Standard => write!(f, "Standard"),
             TradeLeague::Hardcore => write!(f, "Hardcore"),
-            TradeLeague::Allflame => write!(f, "Allflame"),
-            TradeLeague::HardcoreAllflame => write!(f, "Hardcore Allflame"),
+            TradeLeague::Covens => write!(f, "Covens"),
+            TradeLeague::HardcoreCovens => write!(f, "Hardcore Covens"),
         }
     }
 }
@@ -83,8 +83,8 @@ impl FromStr for TradeLeague {
         match s {
             "Standard" => Ok(TradeLeague::Standard),
             "Hardcore" => Ok(TradeLeague::Hardcore),
-            "Allflame" => Ok(TradeLeague::Allflame),
-            "Hardcore Allflame" => Ok(TradeLeague::HardcoreAllflame),
+            "Covens" => Ok(TradeLeague::Covens),
+            "Hardcore Covens" => Ok(TradeLeague::HardcoreCovens),
             _ => Err(format!("Unknown trade league: {s}")),
         }
     }
@@ -101,10 +101,10 @@ impl TryFrom<League> for TradeLeague {
             League::Hardcore => Ok(TradeLeague::Hardcore),
             League::SSFStandard => Err(msg),
             League::SSFHardcore => Err(msg),
-            League::Allflame => Ok(TradeLeague::Allflame),
-            League::HardcoreAllflame => Ok(TradeLeague::HardcoreAllflame),
-            League::SSFAllflame => Err(msg),
-            League::SSFHCAllflame => Err(msg),
+            League::Covens => Ok(TradeLeague::Covens),
+            League::HardcoreCovens => Ok(TradeLeague::HardcoreCovens),
+            League::SSFCovens => Err(msg),
+            League::SSFHCCovens => Err(msg),
             League::Custom(_) => Err(msg),
         }
     }
