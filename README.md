@@ -48,6 +48,8 @@ vp run rename-league Covens             # apply
 
 Then rebuild the app and its dependencies (`cd packages/app && vp run build`) and run `vp check`.
 
+When releasing, bump the app version everywhere with `vp run bump-version 0.13.0` (use `--dry-run` to preview). Run it without arguments to print the current version.
+
 ## Recommended IDE Setup
 
 - [VS Code](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) + [Lit](https://marketplace.visualstudio.com/items?itemName=runem.lit-plugin) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)

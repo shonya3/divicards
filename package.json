@@ -8,6 +8,7 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "bump-version": "node scripts/bump-version.js",
     "rename-league": "node scripts/rename-league.js",
     "tauri": "cd packages/app && pnpm tauri",
     "wc:dev": "cd packages/wc && pnpm dev",
