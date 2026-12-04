@@ -62,13 +62,16 @@ use std::{
 /// Default Path of Exile installation (Steam): the standard Steam library
 /// location per platform. Only a fallback — an explicit path always wins.
 pub(crate) fn default_steam_path() -> PathBuf {
-    let home = dirs::home_dir().expect("home directory not found");
     #[cfg(target_os = "windows")]
     let steam = PathBuf::from(r"C:\Program Files (x86)\Steam");
     #[cfg(target_os = "macos")]
-    let steam = home.join("Library/Application Support/Steam");
+    let steam = dirs::home_dir()
+        .expect("home directory not found")
+        .join("Library/Application Support/Steam");
     #[cfg(target_os = "linux")]
-    let steam = home.join(".local/share/Steam");
+    let steam = dirs::home_dir()
+        .expect("home directory not found")
+        .join(".local/share/Steam");
     steam.join("steamapps/common/Path of Exile")
 }
 
